@@ -1,0 +1,35 @@
+{
+  "skill": "which-one",
+  "evals": [
+    {
+      "id": 1,
+      "query": "I am not sure about our home page. Show me three ideas.",
+      "setup": "a small static site",
+      "expected_behavior": [
+        "Builds three versions with different layouts and the page's real text and pictures",
+        "Leaves the page without the URL parameter exactly as it was",
+        "Opens or links the board, recommends one version and waits"
+      ]
+    },
+    {
+      "id": 2,
+      "query": "Keep Table.",
+      "setup": "the project after the first request",
+      "expected_behavior": [
+        "Makes that version the real page",
+        "Deletes the other versions, the URL switch, the board and the temporary folder",
+        "Leaves no version name or parameter in the project"
+      ]
+    },
+    {
+      "id": 3,
+      "query": "Three headers, and let me mix the layout with the colour.",
+      "setup": "a site with a header component",
+      "expected_behavior": [
+        "Gives layout and colour their own URL parameters",
+        "Fills in parts and mix on the board, so the last column is Your mix",
+        "Adds no dependency and commits nothing"
+      ]
+    }
+  ]
+}

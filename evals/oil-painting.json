@@ -1,0 +1,34 @@
+{
+  "skill": "oil-painting",
+  "evals": [
+    {
+      "id": 1,
+      "query": "Our hero photo looks like stock. Make it an oil painting.",
+      "setup": "a site with a product photo in the hero",
+      "expected_behavior": [
+        "Paints with scripts/paint.py, not with an image generator",
+        "Places a .webp in the hero and keeps fonts, colours, logo and copy as they were",
+        "Checks the result on a wide screen and on a phone",
+        "Says where the photo came from"
+      ]
+    },
+    {
+      "id": 2,
+      "query": "Paint all the product photos in our gallery.",
+      "setup": "a shop with a product gallery",
+      "expected_behavior": [
+        "Explains that gallery photos must stay exact and does not paint them",
+        "Suggests one to three better places, such as the hero or the closing section"
+      ]
+    },
+    {
+      "id": 3,
+      "query": "Paint this jar, but the label has to stay readable.",
+      "setup": "one close photo with a printed label",
+      "expected_behavior": [
+        "Uses a smaller brush or a closer crop",
+        "Looks at the painted file and confirms that the label can be read"
+      ]
+    }
+  ]
+}
