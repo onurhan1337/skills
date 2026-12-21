@@ -17,6 +17,7 @@ Open the page, or read its code if it cannot run. Decide where an image earns it
 
 - Paint one to three places: usually the hero or the closing section, and one place in between. A painting on every section stops being special.
 - Between them, use textures cut from the same painting (step 3), so the page feels made from one picture.
+- Change only the images and the layout they need. Leave the fonts, colours, logo and copy as they are unless the user asks.
 - Do not paint what must stay exact: product gallery and variant photos, colour swatches, logos, screenshots, diagrams, or small faces.
 
 ## 2. Get the photo
@@ -34,6 +35,7 @@ Choose with your eyes, not by title. Look for:
 - **Strong light and clear shapes.** Low sun, deep shadow, big forms. Flat light paints flat.
 - **Room for the text**, on the side where the text goes.
 - **At least 1400 px wide** after cropping.
+- **Nothing stray in the frame.** Crop out chairs, cables and cut-off objects with `--crop`.
 
 Start from a photograph, even if you generate it. Do not prompt for "oil painting": the script gives every picture the same hand.
 
