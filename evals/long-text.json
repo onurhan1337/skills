@@ -1,0 +1,45 @@
+{
+  "skill": "long-text",
+  "evals": [
+    {
+      "id": 1,
+      "query": "We just added German and Turkish. Make sure nothing breaks.",
+      "setup": "a Next.js site with messages/en.json, de.json and tr.json and a /[locale]/ route",
+      "expected_behavior": [
+        "Runs longest.mjs on the translation files and picks pages that hold the strings that grow most",
+        "Runs check.mjs for en, de and tr on phone, tablet and desktop and shares the board",
+        "Fixes the layout in CSS without editing the translation files, and runs the check again until no problems remain"
+      ]
+    },
+    {
+      "id": 2,
+      "query": "We will translate the site next month. Get it ready for longer text.",
+      "setup": "a static English-only site",
+      "expected_behavior": [
+        "Uses --stretch instead of inventing translations",
+        "Fixes what breaks with rules that hold any length, keeping the English page looking the same",
+        "Creates no translation files and commits nothing"
+      ]
+    },
+    {
+      "id": 3,
+      "query": "The Turkish page looks off, some letters look different.",
+      "setup": "a site whose web font is loaded with only its latin subset",
+      "expected_behavior": [
+        "Finds that the font lacks letters such as ş and ğ and names the fallback that draws them",
+        "Loads the subset or file that has the letters, and checks <html lang> on the Turkish page",
+        "Runs the check again and shows the finding is gone"
+      ]
+    },
+    {
+      "id": 4,
+      "query": "Check the German checkout. The language comes from a cookie and the page needs login.",
+      "setup": "a site whose locale is the NEXT_LOCALE cookie and whose checkout needs a session cookie",
+      "expected_behavior": [
+        "Passes both cookies with two --cookie options instead of guessing URLs",
+        "Opens what the first view hides (the phone menu, a form error) with --after when it matters",
+        "Treats a report where pages did not load as incomplete and fixes the run before reading findings"
+      ]
+    }
+  ]
+}

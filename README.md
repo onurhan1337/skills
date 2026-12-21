@@ -6,6 +6,7 @@ Skills for coding agents, by [Onurhan Demir](https://onurhan.dev). See them at [
 | --- | --- |
 | [oil-painting](skills/oil-painting) | Turns product photos into oil paintings and places them on your site. [See it](https://skills.onurhan.dev/oil-painting/) |
 | [which-one](skills/which-one) | Builds a few real versions of your page, lays them side by side, finishes the one you keep. [See it](https://skills.onurhan.dev/which-one/) |
+| [long-text](skills/long-text) | Opens your site in every language on phone, tablet and desktop, finds the text that breaks it, and fixes the layout. [See it](https://skills.onurhan.dev/long-text/) |
 
 ## Install
 
@@ -62,6 +63,35 @@ Say "show me three ideas for our hero". The agent builds them with your own word
 [![Skills by Julien Thibeaut](https://raw.githubusercontent.com/ibelick/skills/main/assets/cover.png)](https://github.com/ibelick/skills)
 
 The board and its device frames are built on [create-canvas](https://github.com/ibelick/skills/tree/main/skills/create-canvas) and [device-frames](https://github.com/ibelick/skills/tree/main/skills/device-frames) by Julien Thibeaut (ibelick), shared under the MIT licence. Their notice is in [THIRD_PARTY.md](skills/which-one/THIRD_PARTY.md).
+
+## Long text
+
+A button that fits "Sign up" breaks on "Jetzt kostenlos registrieren". Say "we just added German, check nothing breaks", or `/long-text`.
+
+- "We just added German and Turkish. Make sure nothing breaks."
+- "We will translate next month. Get the site ready for longer text."
+- "Some letters on the Turkish page look different."
+
+The agent finds your translations, opens every language on every device, and fixes what breaks in the layout, not in the words. It finds:
+
+- text cut off or hidden under a button;
+- text sticking out of its box;
+- the page scrolling sideways;
+- letters your web font lacks, drawn in another font;
+- a missing `lang` or `dir="rtl"`;
+- lines left untranslated.
+
+Everything it finds lands on a board: a picture of each finding, and a table of languages by devices.
+
+### Only the checker
+
+```bash
+node skills/long-text/scripts/check.mjs --url "http://localhost:3000/{lang}/" --langs en,de,tr,ar
+node skills/long-text/scripts/check.mjs --url http://localhost:3000/ --stretch     # no translations yet
+node skills/long-text/scripts/longest.mjs messages/                                # which strings grow most
+```
+
+It needs Node 22 and Chrome, and no packages.
 
 ## Adding a skill
 
